@@ -1,0 +1,15 @@
+# Names the two groups of pods, using their "version" label
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: nginx
+spec:
+  host: nginx
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+  subsets:
+    - name: blue
+      labels: {version: blue}
+    - name: green
+      labels: {version: green}

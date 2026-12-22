@@ -1,0 +1,14 @@
+# The traffic split. Change the two weights; they must add up to 100.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: nginx
+spec:
+  hosts: ["*"]
+  gateways: [nginx]
+  http:
+    - route:
+        - destination: {host: nginx, subset: blue}
+          weight: 80
+        - destination: {host: nginx, subset: green}
+          weight: 20

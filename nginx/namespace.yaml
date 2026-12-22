@@ -1,0 +1,7 @@
+# The label tells Istio to add its proxy (sidecar) to every new pod here
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nginx-demo
+  labels:
+    istio-injection: enabled
