@@ -9,6 +9,6 @@ spec:
   http:
     - route:
         - destination: {host: nginx, subset: blue}
-          weight: 80
+          weight: 50
         - destination: {host: nginx, subset: green}
-          weight: 20
+          weight: 50
