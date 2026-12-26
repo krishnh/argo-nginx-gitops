@@ -14,14 +14,14 @@ spec:
       labels:
         app: nginx
         track: rollout
-        version: v1  # RELEASE
+        version: v2  # RELEASE
       annotations:
         sidecar.istio.io/proxyCPU: 20m
         sidecar.istio.io/proxyMemory: 64Mi
     spec:
       containers:
         - name: nginx
-          image: nginx:1.28.3-alpine  # RELEASE
+          image: nginx:1.30.9-alpine  # RELEASE
           ports:
             - {name: http, containerPort: 80}
           readinessProbe:
@@ -34,7 +34,7 @@ spec:
             - {name: site, mountPath: /etc/nginx/conf.d/default.conf, subPath: default.conf, readOnly: true}
       volumes:
         - name: site
-          configMap: {name: nginx-v1}  # RELEASE
+          configMap: {name: nginx-v2}  # RELEASE
   strategy:
     canary:
       # Keep a failed version running 10 minutes, so its logs can be read
