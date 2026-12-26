@@ -1,0 +1,23 @@
+# Page and NGINX settings for v1. Never edit a released version: add a new file.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-v1
+data:
+  default.conf: |
+    server {
+      listen 80;
+      location = /healthz { return 200 "ok"; }
+      location / {
+        root /usr/share/nginx/html;
+        try_files $uri /index.html;
+      }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+      <head><meta charset="utf-8"><title>BLUE</title></head>
+      <body style="background: #1d4ed8; color: white; font-family: sans-serif; text-align: center; padding-top: 20vh">
+        <h1>BLUE - v1 - nginx 1.28</h1>
+      </body>
+    </html>

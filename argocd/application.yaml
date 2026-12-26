@@ -1,3 +1,4 @@
+# Not in the auto-synced folder: apply changes to this file with kubectl
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -14,4 +15,13 @@ spec:
     namespace: nginx-demo
   syncPolicy:
     automated: {prune: true, selfHeal: true}
-    syncOptions: [CreateNamespace=true]
+    # ApplyOutOfSyncOnly: do not re-apply unchanged files, which would reset the weights
+    syncOptions: [CreateNamespace=true, ApplyOutOfSyncOnly=true]
+  # Argo Rollouts owns these fields, so Argo CD must not undo them
+  ignoreDifferences:
+    - group: networking.istio.io
+      kind: VirtualService
+      jqPathExpressions: ['.spec.http[].route[].weight']
+    - group: networking.istio.io
+      kind: DestinationRule
+      jqPathExpressions: ['.spec.subsets[].labels["rollouts-pod-template-hash"]']

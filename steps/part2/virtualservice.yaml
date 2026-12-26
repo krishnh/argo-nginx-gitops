@@ -1,0 +1,15 @@
+# Argo Rollouts changes these weights during a release. Do not edit them by hand.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: nginx
+spec:
+  hosts: ["*"]
+  gateways: [nginx]
+  http:
+    - name: primary
+      route:
+        - destination: {host: nginx, subset: stable}
+          weight: 100
+        - destination: {host: nginx, subset: canary}
+          weight: 0
