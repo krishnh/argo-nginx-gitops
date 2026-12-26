@@ -45,6 +45,10 @@ spec:
           destinationRule: {name: nginx, stableSubsetName: stable, canarySubsetName: canary}
       steps:
         - setWeight: 20
-        - pause: {}  # waits for your approval
+        - analysis:  # too many errors here = automatic rollback
+            templates: [{templateName: error-rate}]
+            args:
+              - name: canary-hash
+                valueFrom: {podTemplateHashValue: Latest}
         - setWeight: 50
         - pause: {duration: 60s}
