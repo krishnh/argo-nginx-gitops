@@ -9,10 +9,6 @@ spec:
     tls:
       mode: ISTIO_MUTUAL
   subsets:
-    - name: blue
-      labels: {version: blue}
-    - name: green
-      labels: {version: green}
     - name: stable
       labels: {app: nginx, track: rollout}
     - name: canary
