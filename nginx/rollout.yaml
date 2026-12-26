@@ -37,6 +37,12 @@ spec:
           configMap: {name: nginx-v1}  # RELEASE
   strategy:
     canary:
+      # Keep a failed version running 10 minutes, so its logs can be read
+      abortScaleDownDelaySeconds: 600
+      trafficRouting:
+        istio:
+          virtualService: {name: nginx, routes: [primary]}
+          destinationRule: {name: nginx, stableSubsetName: stable, canarySubsetName: canary}
       steps:
         - setWeight: 20
         - pause: {}  # waits for your approval
